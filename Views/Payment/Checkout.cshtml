@@ -1,0 +1,21 @@
+﻿@* Views/Payment/Checkout.cshtml *@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<body>
+    <p>正在轉導至綠界付款頁面，請稍候...</p>
+
+    <form id="ecpayForm" method="POST" action="@ViewBag.ApiUrl">
+        @foreach (var field in (Dictionary<string, string>)ViewBag.FormFields)
+        {
+            <input type="hidden" name="@field.Key" value="@field.Value" />
+        }
+    </form>
+
+    <script>
+        document.getElementById("ecpayForm").submit();
+    </script>
+</body>
+</html>
